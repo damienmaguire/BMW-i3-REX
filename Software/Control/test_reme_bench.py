@@ -5,8 +5,15 @@ Run from this folder:
     python3 -m pytest -q
 
 The tests check the CRC-8 algorithm, alive counters, frame packing, the
-telemetry decoders and the safety clamps. Where Ian's car logs are present
-(/workspace/ian_reme/logs/*.csv) every E2E frame in them is checked too.
+telemetry decoders and the safety clamps. Where car logs are present, every
+E2E frame in them is checked too. Log-dependent tests skip when no logs are
+found.
+
+Optional environment variables:
+    REME_LOG_DIR   folder with ptcan2_startup.csv and ptcan2_startcharge.csv
+    RDME_LOG_DIR   folder with ptcan_startup.csv, ptcan2_startup.csv and
+                   ptcan_startcharge.csv
+    REME_PST_BIN   path to a local pst.bin copy
 """
 
 import os
@@ -14,13 +21,49 @@ import sys
 
 import pytest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, HERE)
 import reme_bench as rb  # noqa: E402
 
-IAN = "/workspace/ian_reme"
-LOGS = [os.path.join(IAN, "logs", "ptcan2_startup.csv"),
-        os.path.join(IAN, "logs", "ptcan2_startcharge.csv")]
-PST = os.path.join(IAN, "gh", "pst.bin")
+
+def _log_search_dirs(env_name):
+    dirs = []
+    env = os.environ.get(env_name)
+    if env:
+        dirs.append(env)
+    dirs.extend([
+        os.path.join(HERE, "logs"),
+        os.path.join(REPO_ROOT, "logs"),
+    ])
+    return dirs
+
+
+def _resolve_log(name, env_name):
+    for folder in _log_search_dirs(env_name):
+        path = os.path.join(folder, name)
+        if os.path.isfile(path):
+            return path
+    return os.path.join(HERE, "logs", name)
+
+
+def _resolve_pst():
+    env = os.environ.get("REME_PST_BIN")
+    if env:
+        return env
+    for path in (
+        os.path.join(HERE, "pst.bin"),
+        os.path.join(REPO_ROOT, "pst.bin"),
+        os.path.join(HERE, "..", "REME", "pst.bin"),
+    ):
+        if os.path.isfile(path):
+            return path
+    return os.path.join(HERE, "pst.bin")
+
+
+LOGS = [_resolve_log("ptcan2_startup.csv", "REME_LOG_DIR"),
+        _resolve_log("ptcan2_startcharge.csv", "REME_LOG_DIR")]
+PST = _resolve_pst()
 
 
 def hx(s):
@@ -31,7 +74,7 @@ def hx(s):
 # CRC-8
 # --------------------------------------------------------------------------
 
-@pytest.mark.skipif(not os.path.exists(PST), reason="Ian pst.bin not on this box")
+@pytest.mark.skipif(not os.path.exists(PST), reason="pst.bin not present")
 def test_crc_table_matches_firmware_table():
     data = open(PST, "rb").read()
     off = 0x8002D680 - 0x80020000
@@ -643,8 +686,7 @@ def test_29d_status_nibble_byte6_low(low, text):
 
 
 def test_29d_log_status_nibble_always_ok():
-    import os
-    path = "/workspace/ian_reme/logs/ptcan2_startup.csv"
+    path = LOGS[0]
     if not os.path.exists(path):
         pytest.skip("car log not present")
     seen = set()
@@ -1010,7 +1052,7 @@ def test_no_reminder_when_speed_set_or_torque_zero():
 # RDME (BMW i3 Range Extender DME) support
 # ==========================================================================
 
-RDME_LOGS = [os.path.join("/workspace/ian_i3_edme", "logs", n)
+RDME_LOGS = [_resolve_log(n, "RDME_LOG_DIR")
              for n in ("ptcan_startup.csv", "ptcan2_startup.csv", "ptcan_startcharge.csv")]
 
 

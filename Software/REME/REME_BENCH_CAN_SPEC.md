@@ -1,7 +1,7 @@
 # BMW i3 (I01) REx REME — bench CAN spec (first pass)
 
-Source: REME firmware in /workspace/ian_reme/i01_fw (Ghidra /workspace/ian_reme/gh), checked against PT-CAN2 logs
-logs/ptcan2_startup.csv and logs/ptcan2_startcharge.csv (read-only copies of Damien's logs), plus I01 training docs (i01_hv.txt, i01_electronics.txt).
+Source: REME firmware reverse engineering (Ghidra), checked against PT-CAN2 logs
+ptcan2_startup.csv and ptcan2_startcharge.csv, plus I01 training docs (i01_hv.txt, i01_electronics.txt).
 
 Labels: **[C]** confirmed from firmware code/tables and/or log; **[I]** inferred; **[H]** hypothesis; **[X]** from training docs/external.
 Scope: functional inverter/CAN behaviour only. No diagnostic security-access, seed/key or signature analysis.

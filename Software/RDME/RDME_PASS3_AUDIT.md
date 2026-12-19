@@ -1,6 +1,6 @@
 # BMW i3 (I01) Range Extender DME (RDME-01) — Pass 3 Final Verification Audit
 
-**Scope:** Final pre-handoff safety & completeness verification of `swfl_00001606.249_040_001`, ECE calibration `swfl_00001623.249_040_002`, `bmw_i3_rdme.dbc`, and all three live BMW i3 CAN logs (`ptcan_startup.csv`, `ptcan2_startup.csv`, `ptcan_startcharge.csv`) before Sam updates `/workspace/reme-bench-tool/`.  
+**Scope:** Final safety and completeness verification of `swfl_00001606.249_040_001`, ECE calibration `swfl_00001623.249_040_002`, `bmw_i3_rdme.dbc`, and all three live BMW i3 CAN logs (`ptcan_startup.csv`, `ptcan2_startup.csv`, `ptcan_startcharge.csv`) for the bench tool in `../Control/`.  
 **Labels:** `[C]` confirmed in code/cal/log; `[I]` inferred; `[H]` hypothesis; `[X]` external/open.
 
 ---
@@ -11,7 +11,7 @@
   - Checks `DLC >= 4` (`r13[-0x7f0c] > 3`).
   - Reads **ONLY Byte 3** (`r13[-0x6fd5]`). **Bytes 0, 1, 2, 4, 5, 6, and 7 are completely ignored by RDME.**
   - Scaling: `raw < 0xFD` -> `r13[-0x344e] = raw * 32 - 0xFC0` (**`1.0 Nm/bit, offset -126 Nm`**, `0x7E` = 0 Nm).
-- **REME vs RDME Compatibility Verdict (Cross-checked against `/workspace/ian_reme/REME_BENCH_CAN_SPEC.md` and `ptcan2_startup.csv`):**
+- **REME vs RDME Compatibility Verdict (Cross-checked against `../REME/REME_BENCH_CAN_SPEC.md` and `ptcan2_startup.csv`):**
   - **REME reads:** Byte 0, **Byte 1** (`0xFC` standby / `0x88` active), **Byte 2** (mode request nibble), **Bytes 4–5** (16-bit speed setpoint `raw - 24000`), **Bytes 6–7** (12-bit torque-like). **REME ignores Byte 3.**
   - **RDME reads:** **Byte 3 ONLY.**
   - **Verdict: ZERO CONFLICT `[C]`.** Both ECUs share the single 10 ms `0x0AA` frame from EME on PT-CAN2 with completely disjoint byte assignments (car log: `00 fc/88 00 7d/7e c0 5d d0 f7`).

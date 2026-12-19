@@ -6,7 +6,7 @@ Addresses: `a0 = 0xD0008200`, `a1 = 0x8002E6CC`, `a9 = 0x80094AC0`. Program flas
 
 ## 1. CRASH+ / CRASH- (ISTA `A274*1B` pins 4 and 5)
 
-Damien's diagram: pin 4 `CRASH+`, pin 5 `CRASH-`, both to ACSM `A11`. At the ACSM, `CRASH-` is tied to ground (`31`), and `CRASH+` is driven by an NPN with a pull-up `R`. So the pair is a single-ended line referenced to ground: normally pulled high, pulled low when the ACSM transistor turns on. `[X]` diagram, as reported by the parent.
+Damien's diagram: pin 4 `CRASH+`, pin 5 `CRASH-`, both to ACSM `A11`. At the ACSM, `CRASH-` is tied to ground (`31`), and `CRASH+` is driven by an NPN with a pull-up `R`. So the pair is a single-ended line referenced to ground: normally pulled high, pulled low when the ACSM transistor turns on. `[X]` diagram.
 
 ### 1.1 Which MCU pin is the crash input?
 

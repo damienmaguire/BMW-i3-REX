@@ -5,10 +5,10 @@ Electronics (REME) over PT-CAN2 (500 kbit/s). It can listen and decode the
 REME's telemetry without transmitting anything, or transmit the cyclic frames
 the car sends to the REME and let you step the command values carefully.
 
-All CAN IDs, periods, CRC data-IDs, bit positions and scalings come from Ian's
-notes in `/workspace/ian_reme/` (`REME_BENCH_CAN_SPEC.md`,
-`REME_LIMITS_AND_SENSORS.md`, `FINDINGS_immo_check.md`) and were checked against
-Damien's two PT-CAN2 car logs, plus Ian's Pass 3 notes
+All CAN IDs, periods, CRC data-IDs, bit positions and scalings come from the
+REME notes in `../REME/` (`REME_BENCH_CAN_SPEC.md`,
+`REME_LIMITS_AND_SENSORS.md`) and were checked against
+the two PT-CAN2 car logs, plus the Pass 3 notes
 (`REME_LIMITS_PASS3.md`) and Pass 4 notes (`REME_LIMITS_PASS4.md`).
 
 Labels: **[C]** confirmed from firmware/logs, **[I]** inferred, **[H]** hypothesis,
@@ -26,16 +26,19 @@ firmware value.
 - `reme_dash.py` - browser dashboard for the REME / RDME bench (see "Dashboard" below)
 - `dash_static/` - the dashboard web page (`index.html`, `app.js`, `style.css`)
 - `test_reme_dash.py` - dashboard tests
+- `requirements.txt` - Python packages (`python-can`, `pytest`)
 - `README.md` - this file
 
 ## Prerequisites
 
-Python 3 and `python-can` (already in `~/GitHub/oi-dash/.venv` on Damien's PC).
-No other packages are needed to run the tool. Tests need `pytest`.
+Python 3, `python-can`, and (for tests) `pytest`. Install them from this folder:
 
 ```
-~/GitHub/oi-dash/.venv/bin/python -m pip show python-can
+python3 -m pip install -r requirements.txt
 ```
+
+No other packages are needed to run the tool. The dashboard uses the Python
+standard library `http.server`; there is no extra web framework dependency.
 
 Bring up the CAN adapter (skip for `--dry-run`):
 
@@ -57,12 +60,6 @@ CRC / alive, plus raw bytes of fields whose meaning is still unknown, and a
 python3 reme_bench.py --listen
 ```
 
-With Damien's venv:
-
-```
-~/GitHub/oi-dash/.venv/bin/python reme_bench.py --listen
-```
-
 Record everything to CSV (raw frames + decoded values):
 
 ```
@@ -78,13 +75,13 @@ python3 reme_bench.py --self-check
 Play one of the car logs back as if it were the bus:
 
 ```
-python3 reme_bench.py --dry-run --listen --replay /workspace/ian_reme/logs/ptcan2_startup.csv --replay-speed 20
+python3 reme_bench.py --dry-run --listen --replay <your_log.csv> --replay-speed 20
 ```
 
 Check CRCs and alive counters of every E2E frame in a log:
 
 ```
-python3 reme_bench.py --verify-log /workspace/ian_reme/logs/ptcan2_startup.csv
+python3 reme_bench.py --verify-log <your_log.csv>
 ```
 
 See what the transmit mode would send:
@@ -275,7 +272,7 @@ and once with `CRASH+` pulled high, to see whether an open crash line matters.
 
 ### Ian's DBC
 
-Ian validated a DBC file for these frames: `/workspace/ian_reme/bmw_i3_reme.dbc`
+A DBC file for these frames is included at `../REME/bmw_i3_reme.dbc`
 (15 messages, 68 signals). It can be loaded in SavvyCAN or other CAN tools to
 decode the same signals.
 
@@ -349,6 +346,11 @@ The status/fault fields above live in the `FAULT_BITS` table in `reme_bench.py`.
 python3 -m pytest -q
 ```
 
+Log-dependent tests skip cleanly when no car logs are present. Point them at a
+folder of CSV logs with `REME_LOG_DIR` and `RDME_LOG_DIR` if you want those
+checks to run. `REME_PST_BIN` can point at a local `pst.bin` copy for the
+firmware CRC-table comparison.
+
 ## Open points
 
 - Which MCU pin is `CRASH+` is not identified, and whether an open crash line
@@ -363,11 +365,11 @@ python3 -m pytest -q
 
 The same tool can now bench the BMW i3 REx engine controller, the RDME
 (`RDME-01-RDME`, Continental, diagnostic address `0x09`), either on its own or
-together with the REME. All RDME constants come from Ian's RDME notes in
-`/workspace/ian_i3_rdme/` (`RDME_BENCH_CAN_SPEC.md`, `RDME_LIMITS_AND_SENSORS.md`,
+together with the REME. All RDME constants come from the RDME notes in
+`../RDME/` (`RDME_BENCH_CAN_SPEC.md`, `RDME_LIMITS_AND_SENSORS.md`,
 `RDME_PASS2_AUDIT.md`,
 `RDME_PASS3_AUDIT.md`, `bmw_i3_rdme.dbc`) and were checked against the i3 car
-logs in `/workspace/ian_i3_edme/logs/`.
+logs (`ptcan_startup.csv`, `ptcan2_startup.csv`, `ptcan_startcharge.csv`).
 
 `--target` chooses the ECU:
 
@@ -405,13 +407,13 @@ python3 reme_bench.py --target rdme
 Replay the PT-CAN startup log to see the RDME telemetry decoded:
 
 ```
-python3 reme_bench.py --target both --dry-run --replay /workspace/ian_i3_edme/logs/ptcan_startup.csv --replay-speed 20
+python3 reme_bench.py --target both --dry-run --replay <your_log.csv> --replay-speed 20
 ```
 
 Check CRCs, including the RDME frames 0x19B and 0x0D9:
 
 ```
-python3 reme_bench.py --verify-log /workspace/ian_i3_edme/logs/ptcan_startup.csv
+python3 reme_bench.py --verify-log <your_log.csv>
 ```
 
 ### RDME transmit
@@ -573,7 +575,7 @@ python3 reme_dash.py --demo --target both
 Play back a real i3 PT-CAN2 car log (loops; transmit stays disabled):
 
 ```
-python3 reme_dash.py --replay ~/Drive2/Dropbox/damo/BMWi3/REME/logs/ptcan2_startup.csv
+python3 reme_dash.py --replay <your_log.csv>
 ```
 
 Listen-only on the bench (REME on `can0`), then arm TX from the page when ready:

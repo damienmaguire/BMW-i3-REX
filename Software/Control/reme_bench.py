@@ -6,15 +6,13 @@ Electronics (REME), talking over PT-CAN2 at 500 kbit/s.
 WHERE THE NUMBERS COME FROM
 ---------------------------
 Every CAN ID, period, CRC data-ID, bit position and scaling in this file is
-taken from Ian's reverse-engineering notes (read-only copies in
-/workspace/ian_reme/):
+taken from the reverse-engineering notes in ../REME/:
     REME_BENCH_CAN_SPEC.md          (pass 1: CAN table, CRC, state machine)
     REME_LIMITS_AND_SENSORS.md      (pass 2: limits, temperatures, TX units)
     REME_LIMITS_PASS3.md            (pass 3: temperatures, HV scaling, bench window)
     REME_LIMITS_PASS4.md            (pass 4: 0x1FA, KL15, 0x0AA units, live state)
-    FINDINGS_immo_check.md          (no immobiliser release found [I])
-and cross-checked against Damien's two PT-CAN2 car logs
-(logs/ptcan2_startup.csv and logs/ptcan2_startcharge.csv).
+and cross-checked against the two PT-CAN2 car logs
+(ptcan2_startup.csv and ptcan2_startcharge.csv).
 
 Confidence labels used in comments and on screen (same as Ian's notes):
     [C] confirmed from firmware code/tables and/or the car logs
@@ -1026,8 +1024,7 @@ def open_bus(args, listen_only):
     try:
         import can
     except ImportError:
-        sys.exit("python-can is not installed. Try:  pip install python-can   "
-                 "(or use the oi-dash venv: ~/GitHub/oi-dash/.venv/bin/python)")
+        sys.exit("python-can is not installed. Try:  pip install -r requirements.txt")
     kwargs = dict(interface=args.interface, channel=args.channel)
     if args.interface == "socketcan":
         kwargs["bitrate"] = args.bitrate
@@ -1595,12 +1592,13 @@ def main(argv=None):
 # ===========================================================================
 # 14. BMW i3 Range Extender DME (RDME-01) support  --  --target rdme | both
 # ===========================================================================
-# Sources (read-only copies made by Ian):
-#   /workspace/ian_i3_rdme/RDME_BENCH_CAN_SPEC.md     RX/TX tables, CRC, sequence
-#   /workspace/ian_i3_rdme/RDME_LIMITS_AND_SENSORS.md limits, sensors, interlocks
-#   /workspace/ian_i3_rdme/RDME_PASS2_AUDIT.md        0x0AA byte 3, 0x0D9 gotcha
-#   /workspace/ian_i3_rdme/bmw_i3_rdme.dbc            signal layouts / scalings
-# cross-checked against the i3 car logs in /workspace/ian_i3_edme/logs/.
+# Sources (notes in ../RDME/):
+#   ../RDME/RDME_BENCH_CAN_SPEC.md     RX/TX tables, CRC, sequence
+#   ../RDME/RDME_LIMITS_AND_SENSORS.md limits, sensors, interlocks
+#   ../RDME/RDME_PASS2_AUDIT.md        0x0AA byte 3, 0x0D9 gotcha
+#   ../RDME/bmw_i3_rdme.dbc            signal layouts / scalings
+# cross-checked against the i3 car logs (ptcan_startup.csv, ptcan2_startup.csv,
+# ptcan_startcharge.csv).
 #
 # The RDME sits on TWO buses, both 500 kbit/s [C]:
 #   PT-CAN  (vehicle bus): 0x12F (KL15), 0x19B (crash), 0x2CA (ambient),
