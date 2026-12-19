@@ -1,0 +1,213 @@
+VERSION "BMW i3 (I01) REx RDME-01 (Continental) swfl_00001606.249_040_001 - PT-CAN & PT-CAN2"
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: RDME VEHICLE REME
+
+
+BO_ 169 RDME_STATUS_0A9: 8 RDME
+ SG_ A9_EngineState : 0|4@1+ (1,0) [0|15] "" VEHICLE
+ SG_ A9_ActualTorque_Raw : 4|12@1+ (0.1,-200) [-200|200] "Nm" VEHICLE
+ SG_ A9_StatusByte2 : 16|8@1+ (1,0) [0|255] "" VEHICLE
+ SG_ A9_EngineSpeed : 24|12@1+ (2.5,-1000) [-1000|9237.5] "rpm" VEHICLE
+ SG_ A9_Word56 : 40|16@1+ (1,0) [0|65535] "" VEHICLE
+
+BO_ 258 RDME_EVENT_102: 2 RDME
+ SG_ B102_EventState : 12|2@1+ (1,0) [0|3] "" REME
+
+BO_ 673 RDME_DIAG_STATUS_2A1: 5 RDME
+ SG_ A2A1_Flag0_1 : 0|2@1+ (1,0) [0|3] "" VEHICLE
+ SG_ A2A1_Field2_5 : 2|4@1+ (1,0) [0|15] "" VEHICLE
+ SG_ A2A1_Flag6_7 : 6|2@1+ (1,0) [0|3] "" VEHICLE
+ SG_ A2A1_Field8_19 : 8|12@1+ (1,0) [0|4095] "" VEHICLE
+ SG_ A2A1_Field20_31 : 20|12@1+ (1,0) [0|4095] "" VEHICLE
+ SG_ A2A1_Flag32_33 : 32|2@1+ (1,0) [0|3] "" VEHICLE
+ SG_ A2A1_Flag34_35 : 34|2@1+ (1,0) [0|3] "" VEHICLE
+
+BO_ 688 RDME_TEMPS_2B0: 6 RDME
+ SG_ B2B0_EngineTemp : 0|8@1+ (1,-48) [-48|204] "degC" VEHICLE
+ SG_ B2B0_CoolantOrOilTemp : 8|8@1+ (1,-48) [-48|204] "degC" VEHICLE
+ SG_ B2B0_TempByte2 : 16|8@1+ (1,-48) [-48|204] "degC" VEHICLE
+ SG_ B2B0_TempByte3 : 24|8@1+ (1,0) [0|255] "" VEHICLE
+
+BO_ 704 RDME_REX_TORQUE_2C0: 8 RDME
+ SG_ B2C0_TorqueMax : 0|12@1+ (0.5,-1023.5) [-1023.5|1024] "Nm" REME
+ SG_ B2C0_TorqueMin : 12|12@1+ (0.5,-1023.5) [-1023.5|1024] "Nm" REME
+ SG_ B2C0_SpeedLimit : 24|8@1+ (40,0) [0|8160] "rpm" REME
+ SG_ B2C0_StatusByte4 : 32|8@1+ (1,0) [0|255] "" REME
+ SG_ B2C0_CoolantTemp : 48|8@1+ (1,-48) [-48|204] "degC" REME
+
+BO_ 748 RDME_POWER_LIMIT_2EC: 2 RDME
+ SG_ B2EC_Value12b : 0|12@1+ (1,0) [0|4095] "" REME
+
+BO_ 919 RDME_FUEL_STATUS_397: 7 RDME
+ SG_ B397_Field0_5 : 0|6@1+ (1,0) [0|63] "" VEHICLE
+ SG_ B397_Flag6_7 : 6|2@1+ (1,0) [0|3] "" VEHICLE
+ SG_ B397_Byte1 : 8|8@1+ (1,0) [0|255] "" VEHICLE
+ SG_ B397_Byte2 : 16|8@1+ (1,0) [0|255] "" VEHICLE
+ SG_ B397_Word34 : 24|16@1+ (1,0) [0|65535] "" VEHICLE
+ SG_ B397_Word56 : 40|16@1+ (1,0) [0|65535] "" VEHICLE
+
+BO_ 978 RDME_WAKE_STATUS_3D2: 2 RDME
+ SG_ B3D2_Status : 2|2@1+ (1,0) [0|3] "" VEHICLE
+
+BO_ 1289 RDME_NM_509: 8 RDME
+ SG_ NM509_Payload : 0|64@1+ (1,0) [0|0] "" VEHICLE
+
+BO_ 1417 RDME_DIAG_STATUS_589: 8 RDME
+ SG_ B589_Payload : 0|64@1+ (1,0) [0|0] "" VEHICLE
+
+BO_ 170 EME_CMD_0AA: 8 VEHICLE
+ SG_ AA_RDME_TorqueCmd : 24|8@1+ (1,-126) [-126|126] "Nm" RDME
+
+BO_ 217 VEH_TORQUE_REQ_0D9: 8 VEHICLE
+ SG_ D9_CRC : 0|8@1+ (1,0) [0|255] "" RDME
+ SG_ D9_Alive : 8|4@1+ (1,0) [0|14] "" RDME
+ SG_ D9_LoadReq : 16|12@1+ (0.025,0) [0|100] "%" RDME
+ SG_ D9_ModeNibble : 28|4@1+ (1,0) [0|15] "" RDME
+
+BO_ 256 REME_SPEED_100: 8 REME
+ SG_ B100_CRC : 0|8@1+ (1,0) [0|255] "" RDME
+ SG_ B100_Alive : 8|4@1+ (1,0) [0|14] "" RDME
+ SG_ B100_GeneratorSpeed : 24|16@1+ (1,-24000) [-24000|41535] "rpm" RDME
+
+BO_ 274 HV_POWER_112: 8 REME
+ SG_ B112_Field0_15 : 0|16@1+ (1,0) [0|65535] "" RDME
+ SG_ B112_Field16_31 : 16|16@1+ (1,0) [0|65535] "" RDME
+
+BO_ 303 BDC_TERMINAL_STATUS_12F: 8 VEHICLE
+ SG_ KLEMMEN_CRC : 0|8@1+ (1,0) [0|255] "" RDME
+ SG_ KLEMMEN_Alive : 8|4@1+ (1,0) [0|14] "" RDME
+ SG_ ST_CON_VEH : 16|4@1+ (1,0) [0|15] "" RDME
+
+BO_ 411 ACSM_CRASH_STATUS_19B: 8 VEHICLE
+ SG_ B19B_CRC : 0|8@1+ (1,0) [0|255] "" RDME
+ SG_ B19B_Alive : 8|4@1+ (1,0) [0|14] "" RDME
+ SG_ B19B_CrashStatus : 24|4@1+ (1,0) [0|15] "" RDME
+
+BO_ 413 VEH_TIME_19D: 8 VEHICLE
+ SG_ B19D_Word0_31 : 0|32@1+ (1,0) [0|4294967295] "" RDME
+
+BO_ 417 VEH_SPEED_1A1: 5 VEHICLE
+ SG_ B1A1_CRC : 0|8@1+ (1,0) [0|255] "" RDME
+ SG_ B1A1_Alive : 8|4@1+ (1,0) [0|14] "" RDME
+ SG_ B1A1_VehicleSpeed_Raw : 16|16@1+ (1,0) [0|65535] "" RDME
+ SG_ B1A1_StatusNibble : 32|4@1+ (1,0) [0|15] "" RDME
+
+BO_ 464 EME_STATUS_1D0: 8 VEHICLE
+ SG_ B1D0_CRC : 0|8@1+ (1,0) [0|255] "" RDME
+ SG_ B1D0_Alive : 8|4@1+ (1,0) [0|14] "" RDME
+ SG_ B1D0_Flag16_17 : 16|2@1+ (1,0) [0|3] "" RDME
+ SG_ B1D0_Flag20_21 : 20|2@1+ (1,0) [0|3] "" RDME
+
+BO_ 505 VEH_WAKE_REQ_1F9: 2 VEHICLE
+ SG_ B1F9_KeepAwakeReq : 0|2@1+ (1,0) [0|3] "" RDME
+
+BO_ 691 REX_FUEL_STATUS_2B3: 8 VEHICLE
+ SG_ B2B3_StatusNibble : 40|4@1+ (1,0) [0|15] "" RDME
+
+BO_ 714 AMBIENT_TEMP_2CA: 2 VEHICLE
+ SG_ B2CA_AmbientTemp1 : 0|8@1+ (0.5,-40) [-40|85] "degC" RDME
+ SG_ B2CA_AmbientTemp2 : 8|8@1+ (0.5,-40) [-40|85] "degC" RDME
+
+BO_ 739 EME_RDME_CMD_2E3: 8 VEHICLE
+ SG_ B2E3_CRC : 0|8@1+ (1,0) [0|255] "" RDME
+ SG_ B2E3_Alive : 8|4@1+ (1,0) [0|14] "" RDME
+ SG_ B2E3_EventReq : 12|2@1+ (1,0) [0|3] "" RDME
+ SG_ B2E3_EngineModeReq : 20|4@1+ (1,0) [0|15] "" RDME
+ SG_ B2E3_SpeedSetpoint : 24|8@1+ (40,0) [0|8160] "rpm" RDME
+
+BO_ 743 VEH_FUEL_LEVEL_2E7: 8 VEHICLE
+ SG_ B2E7_CRC : 0|8@1+ (1,0) [0|255] "" RDME
+ SG_ B2E7_Alive : 8|4@1+ (1,0) [0|14] "" RDME
+ SG_ B2E7_FuelOrPress_Raw : 24|12@1+ (1,0) [0|4095] "" RDME
+ SG_ B2E7_Status2b : 36|2@1+ (1,0) [0|3] "" RDME
+
+BO_ 808 REL_TIME_328: 6 VEHICLE
+ SG_ B328_RelativeTime : 0|32@1+ (1,0) [0|4294967295] "s" RDME
+
+BO_ 816 ODOMETER_330: 8 VEHICLE
+ SG_ B330_Odometer_km : 0|24@1+ (1,0) [0|16777214] "km" RDME
+ SG_ B330_FuelLevel_L : 24|8@1+ (1,0) [0|127] "" RDME
+ SG_ B330_Status2b : 48|2@1+ (1,0) [0|3] "" RDME
+
+BO_ 896 VIN_380: 7 VEHICLE
+ SG_ B380_VIN_7bytes : 0|56@1+ (1,0) [0|0] "" RDME
+
+BO_ 928 REX_BUS_STATUS_3A0: 8 VEHICLE
+ SG_ B3A0_Status56_57 : 56|2@1+ (1,0) [0|3] "" RDME
+
+BO_ 976 REX_WAKE_REQ_3D0: 2 VEHICLE
+ SG_ B3D0_KeepAwakeReq : 0|2@1+ (1,0) [0|3] "" RDME
+
+BO_ 1000 REX_ENERGY_3E8: 2 VEHICLE
+ SG_ B3E8_KeepAwakeReq : 0|2@1+ (1,0) [0|3] "" RDME
+ SG_ B3E8_Value12b : 4|12@1+ (10,0) [0|40920] "" RDME
+
+BO_ 1004 REX_STATUS_3EC: 8 VEHICLE
+ SG_ B3EC_CRC : 0|8@1+ (1,0) [0|255] "" RDME
+ SG_ B3EC_Alive : 8|4@1+ (1,0) [0|14] "" RDME
+ SG_ B3EC_StatusNibble : 12|4@1+ (1,0) [0|15] "" RDME
+
+BO_ 1017 VEH_STATUS_3F9: 8 VEHICLE
+ SG_ B3F9_CRC : 0|8@1+ (1,0) [0|255] "" RDME
+ SG_ B3F9_Alive : 8|4@1+ (1,0) [0|14] "" RDME
+ SG_ B3F9_StatusByte2 : 16|8@1+ (1,0) [0|255] "" RDME
+
+
+CM_ BO_ 169 "RDME TX on PT-CAN (100 ms, no CRC). Engine operating state, torque, and RPM [C].";
+CM_ BO_ 258 "RDME TX on PT-CAN2 (event-triggered by 0x2E3 EventReq, no CRC) [C].";
+CM_ BO_ 673 "RDME TX on PT-CAN (100 ms, no CRC). Diagnostic/status flags and telemetry [C].";
+CM_ BO_ 688 "RDME TX on PT-CAN (100 ms, no CRC). Engine/coolant/oil temperatures [C/I].";
+CM_ BO_ 704 "RDME TX on PT-CAN2 (100 ms, no CRC). Torque limits, speed limit, coolant temp [C].";
+CM_ BO_ 748 "RDME TX on PT-CAN2 (2000 ms / on-change, no CRC). Received by REME [C].";
+CM_ BO_ 919 "RDME TX on PT-CAN (1000 ms / on-change, no CRC) [C].";
+CM_ BO_ 978 "RDME TX on PT-CAN (1000 ms / on-change, no CRC). Wake/after-run status [C].";
+CM_ BO_ 170 "EME command on PT-CAN2 (10 ms, no CRC). RDME reads byte 3 (1 Nm/bit, -126 Nm) as primary torque/throttle demand above idle [C].";
+CM_ BO_ 217 "PT-CAN RX (20 ms). CRC-8 poly 0x1D init 0x00 DID 0x0043, alive byte1[0:3] [C].";
+CM_ BO_ 256 "PT-CAN2 RX (10 ms). CRC-8 poly 0x1D init 0x00 DID 0x0053, alive byte1[0:3]. Generator speed 1 rpm/bit -24000 [C].";
+CM_ BO_ 303 "PT-CAN RX (100 ms). BDC Terminal Status. CRC-8 DID 0x0013, alive byte1[0:3]. ST_CON_VEH 10..13 = KL15 ON [C].";
+CM_ BO_ 411 "PT-CAN RX (200 ms). ACSM Crash Status. CRC-8 DID 0x00FB, alive byte1[0:3]. CrashStatus==10 triggers emergency cut [C].";
+CM_ BO_ 417 "PT-CAN RX (20 ms). Vehicle speed. CRC-8 DID 0x000C, alive byte1[0:3] [C].";
+CM_ BO_ 464 "PT-CAN2 RX (1000 ms). CRC-8 DID 0x0007, alive byte1[0:3] [C].";
+CM_ BO_ 714 "PT-CAN RX (1000 ms). Ambient temperature 0.5 degC/bit -40 degC (SNA >= 0xFB) [C].";
+CM_ BO_ 739 "PT-CAN2 RX (100 ms). Primary EME->RDME Engine Command. CRC-8 DID 0x007E, alive byte1[0:3]. EngineModeReq 2=Start, 3=Run; SpeedSetpoint 40 rpm/bit [C].";
+CM_ BO_ 743 "PT-CAN RX (1000 ms). CRC-8 DID 0x00C4, alive byte1[0:3] [C].";
+CM_ BO_ 1004 "PT-CAN2 RX (1000 ms). CRC-8 DID 0x00AE, alive byte1[0:3] [C].";
+CM_ BO_ 1017 "PT-CAN RX (1000 ms). CRC-8 DID 0x0037, alive byte1[0:3] [C].";
+
+VAL_ 169 A9_EngineState 0 "Off_Standby" 1 "PreStart_Ready" 2 "Start_Crank" 3 "Run_Generating" 4 "Controlled_Stop" 5 "Fault_Shutdown" 15 "SNA" ;
+VAL_ 303 ST_CON_VEH 0 "Init" 1 "Standby_Park" 6 "Wohnen_Living" 8 "Pruefen_Analyse" 10 "Fahren_KL15_ON" 14 "Error" 15 "SNA" ;
+VAL_ 411 B19B_CrashStatus 5 "No_Crash_Normal" 10 "Crash_Active_FuelCut" 15 "SNA" ;
+VAL_ 739 B2E3_EngineModeReq 0 "Off" 1 "Standby_Ready" 2 "Start_Crank" 3 "Run_Generating" 4 "Controlled_Stop" 5 "Emergency_Stop" 15 "SNA" ;

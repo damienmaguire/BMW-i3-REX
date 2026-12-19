@@ -1,0 +1,179 @@
+VERSION "BMW i3 (I01) REx REME 1232 8662295 / Bosch 0437508610 - PT-CAN2"
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: REME VEHICLE
+
+
+BO_ 170 EME_REME_CMD_0AA: 8 VEHICLE
+ SG_ AA_MotoringTorqueLimit : 0|8@1+ (0.5,0) [0|126] "Nm" REME
+ SG_ AA_GeneratingTorqueLimit : 8|8@1+ (0.5,-126) [-126|0] "Nm" REME
+ SG_ AA_Nibble16_19 : 16|4@1+ (1,0) [0|15] "" REME
+ SG_ AA_ModeRequest : 20|4@1+ (1,0) [0|15] "" REME
+ SG_ AA_SpeedSetpoint : 32|16@1+ (1,-24000) [-24000|24000] "rpm" REME
+ SG_ AA_TorqueRequest : 48|12@1+ (0.2,-400) [-400|400] "Nm" REME
+
+BO_ 303 BDC_TERMINAL_STATUS_12F: 8 VEHICLE
+ SG_ KLEMMEN_CRC : 0|8@1+ (1,0) [0|255] "" REME
+ SG_ KLEMMEN_Alive : 8|4@1+ (1,0) [0|14] "" REME
+ SG_ ST_CON_VEH : 16|4@1+ (1,0) [0|15] "" REME
+ SG_ KLEMMEN_Nibble32_35 : 32|4@1+ (1,0) [0|15] "" REME
+ SG_ KLEMMEN_Field40_41 : 40|2@1+ (1,0) [0|3] "" REME
+
+BO_ 506 HV_CONTACTOR_STATUS_1FA: 8 VEHICLE
+ SG_ HV_Field8_9 : 8|2@1+ (1,0) [0|3] "" REME
+ SG_ HV_ContactorState : 12|2@1+ (1,0) [0|3] "" REME
+
+BO_ 256 RX_100: 8 VEHICLE
+ SG_ RX100_CRC : 0|8@1+ (1,0) [0|255] "" REME
+ SG_ RX100_Alive : 8|4@1+ (1,0) [0|14] "" REME
+ SG_ RX100_Field40_51 : 40|12@1+ (1,0) [0|4095] "" REME
+ SG_ RX100_Field52_63 : 52|12@1+ (1,0) [0|4095] "" REME
+
+BO_ 274 RX_112: 8 VEHICLE
+ SG_ RX112_Field0_15 : 0|16@1+ (1,0) [0|65535] "" REME
+ SG_ RX112_Field16_31 : 16|16@1+ (1,0) [0|65535] "" REME
+
+BO_ 417 RX_1A1: 5 VEHICLE
+ SG_ RX1A1_CRC : 0|8@1+ (1,0) [0|255] "" REME
+ SG_ RX1A1_Alive : 8|4@1+ (1,0) [0|14] "" REME
+ SG_ RX1A1_Field16_31 : 16|16@1+ (1,0) [0|65535] "" REME
+ SG_ RX1A1_Nibble32_35 : 32|4@1+ (1,0) [0|15] "" REME
+
+BO_ 464 RX_1D0: 8 VEHICLE
+ SG_ RX1D0_CRC : 0|8@1+ (1,0) [0|255] "" REME
+ SG_ RX1D0_Alive : 8|4@1+ (1,0) [0|14] "" REME
+ SG_ RX1D0_Field18_19 : 18|2@1+ (1,0) [0|3] "" REME
+ SG_ RX1D0_Field20_21 : 20|2@1+ (1,0) [0|3] "" REME
+
+BO_ 739 RX_2E3: 8 VEHICLE
+ SG_ RX2E3_CRC : 0|8@1+ (1,0) [0|255] "" REME
+ SG_ RX2E3_Alive : 8|4@1+ (1,0) [0|14] "" REME
+ SG_ RX2E3_Field12_13 : 12|2@1+ (1,0) [0|3] "" REME
+ SG_ RX2E3_Field14_15 : 14|2@1+ (1,0) [0|3] "" REME
+
+BO_ 168 REME_STATUS_0A8: 8 REME
+ SG_ A8_Const_2D1 : 0|12@1+ (1,0) [0|4095] "" VEHICLE
+ SG_ A8_Unused_FFF : 12|12@1+ (1,0) [0|4095] "" VEHICLE
+ SG_ A8_Speed : 24|16@1+ (1,-24000) [-24000|24000] "rpm" VEHICLE
+ SG_ A8_HV_DC_Power : 40|12@1+ (0.1,-100) [-100|100] "kW" VEHICLE
+ SG_ A8_StateConst_D : 52|4@1+ (1,0) [0|15] "" VEHICLE
+ SG_ A8_HV_DC_Voltage : 56|8@1+ (2,0) [0|504] "V" VEHICLE
+
+BO_ 205 REME_TORQUE_0CD: 8 REME
+ SG_ CD_ActualTorque : 16|12@1+ (0.2,-400) [-400|400] "Nm" VEHICLE
+
+BO_ 667 REME_FAULTS_29B: 8 REME
+ SG_ B29B_FaultInhibitBits1 : 0|16@1+ (1,0) [0|65535] "" VEHICLE
+ SG_ B29B_DeratingStatusBits : 16|12@1+ (1,0) [0|4095] "" VEHICLE
+ SG_ B29B_FOC_Telemetry : 28|12@1+ (0.1,0) [0|409.2] "" VEHICLE
+ SG_ B29B_ConstFlag_40_47 : 40|8@1+ (1,0) [0|255] "" VEHICLE
+ SG_ B29B_FaultWarningBits2 : 48|16@1+ (1,0) [0|65535] "" VEHICLE
+
+BO_ 668 REME_HV_LIMITS_29C: 8 REME
+ SG_ C29C_HV_DC_Voltage : 0|12@1+ (1,0) [0|4092] "V" VEHICLE
+ SG_ C29C_CapabilityLimit : 12|12@1+ (1,0) [0|4092] "" VEHICLE
+ SG_ C29C_ThermalSecondaryLimit : 24|12@1+ (1,0) [0|4092] "" VEHICLE
+
+BO_ 669 REME_STATE_29D: 8 REME
+ SG_ D29D_StatorTemp : 0|8@1+ (1,-48) [-48|204] "degC" VEHICLE
+ SG_ D29D_OperatingState : 8|4@1+ (1,0) [0|15] "" VEHICLE
+ SG_ D29D_HV_DC_Current : 12|12@1+ (0.2,-409.6) [-409.6|409.4] "A" VEHICLE
+ SG_ D29D_IGBT_Tj1 : 24|8@1+ (1,-48) [-48|204] "degC" VEHICLE
+ SG_ D29D_FOC_TorqueRef : 32|12@1+ (0.2,-400) [-400|400] "Nm" VEHICLE
+ SG_ D29D_DiagLimiterFlag : 44|2@1+ (1,0) [0|3] "" VEHICLE
+ SG_ D29D_Const46_47 : 46|2@1+ (1,0) [0|3] "" VEHICLE
+ SG_ D29D_StatusNibble : 48|4@1+ (1,0) [0|15] "" VEHICLE
+ SG_ D29D_Alive : 52|4@1+ (1,0) [0|14] "" VEHICLE
+ SG_ D29D_CRC : 56|8@1+ (1,0) [0|255] "" VEHICLE
+
+BO_ 964 REME_DIAG_SNAPSHOT_3C4: 8 REME
+ SG_ C3C4_AliveOrIndex : 0|4@1+ (1,0) [0|15] "" VEHICLE
+ SG_ C3C4_Field1 : 4|6@1+ (1,0) [0|63] "" VEHICLE
+ SG_ C3C4_Field2 : 10|6@1+ (1,0) [0|63] "" VEHICLE
+ SG_ C3C4_Field3 : 16|6@1+ (1,0) [0|63] "" VEHICLE
+ SG_ C3C4_Field4 : 22|6@1+ (1,0) [0|63] "" VEHICLE
+ SG_ C3C4_Field5 : 28|6@1+ (1,0) [0|63] "" VEHICLE
+ SG_ C3C4_Field6 : 34|6@1+ (1,0) [0|63] "" VEHICLE
+ SG_ C3C4_Field7 : 40|6@1+ (1,0) [0|63] "" VEHICLE
+ SG_ C3C4_Field8 : 46|6@1+ (1,0) [0|63] "" VEHICLE
+ SG_ C3C4_Field9 : 52|6@1+ (1,0) [0|63] "" VEHICLE
+ SG_ C3C4_Field10 : 58|6@1+ (1,0) [0|63] "" VEHICLE
+
+BO_ 1290 REME_NM_50A: 8 REME
+ SG_ NM50A_NodeId : 56|8@1+ (1,0) [0|255] "" VEHICLE
+
+
+
+CM_ "BMW i3 (I01) REx REME range-extender generator inverter, BMW 1232 8662295, Bosch 0437508610. PT-CAN2, 500 kbit/s, 11-bit IDs. All signals Intel (little-endian) [C COM descriptors]. Built from REME firmware reverse-engineering Passes 1-4 (REME_BENCH_CAN_SPEC.md, REME_LIMITS_AND_SENSORS.md, REME_LIMITS_PASS3.md, REME_LIMITS_PASS4.md; Pass 4 wins where it corrects earlier passes) and checked against car logs ptcan2_startup.csv and ptcan2_startcharge.csv. Evidence tags: [C] confirmed in firmware/cal/log, [I] inferred, [X] open. RX = sent by vehicle to REME (sender VEHICLE), TX = sent by REME. Diagnostics (ISO-TP, not defined as frames here): tester request 0x6F1 (UDS target address 0x0A in byte 0), REME responses 0x60A and 0x7BD; functional 0x7DF range 0x6F0-0x6FF [C]. Read-only services seen: 0x10, 0x14, 0x19, 0x22, 0x3E plus OBD 0x01-0x04/0x07/0x09/0x0A. Useful DIDs: 0xDDF1 HV V (1/32 V), 0xDDF4 HV I_dc, 0xDDF7 torques, 0xDDFC = 0x29B derating bitfield, 0xDDFE = 0x29D operating state, 0x100A ECU state. E2E CRC-8 (routine 0x80074278, table 0x8002D680): polynomial 0x1D, crc = T[T[DataID_low] XOR DataID_high], then crc = T[crc XOR byte] over all bytes except the CRC byte, NO final XOR [C]. Data IDs: 0x1D0=0x07, 0x1A1=0x0C, 0x12F=0x13, 0x100=0x53, 0x2E3=0x7E, TX 0x29D=0x8F (CRC in byte 7). Alive counters are 4-bit 0..14 (0xF = no counter) [C]. Invalid/fault sentinels: 12-bit 0xFFD/0xFFE/0xFFF, 8-bit 0xFD, 16-bit 0xFFFD; DBC decodes them as plain numbers. Bench enable needs 0x0AA (10 ms), 0x12F with ST_CON_VEH 0xA..0xD (100 ms), 0x1FA with HV_ContactorState = 2 (100-500 ms), HV >= 180 V and discrete wake/KL15 [C].";
+CM_ BO_ 170 "RX, EME command to REME, 10 ms, DLC 8, no CRC/alive in COM table [C]. RX timeout ~20 ms + DEM debounce [I]. Byte0 motoring (positive) torque limit 0.5 Nm/LSB, valid 0..252, >=0xFD fault; car log 0x00 [C]. Byte1 generating (negative) torque limit (raw-252)*0.5 Nm, valid 0..252, >=0xFD fault; car log 0xFC=0 Nm -> 0x88=-58 Nm [C]. Bits 16-19: plain 4-bit field in COM table (not typed ALV), constant 0 in both car logs; role not established, NOT confirmed as an alive counter [X]. Bits 20-23 mode: only 0 (standby/freewheel) and 5 (active torque control) valid in this calibration [C]. Bits 24-31 (byte3 = 0x7D/0x7E in logs) are not unpacked by the REME [C descriptors]. Speed setpoint raw-24000 rpm, FOC clamped +/-6000 rpm [C]. Torque request (raw-2000)*0.2 Nm, FOC clamped +/-200 Nm, internal ceilings +84/-80 Nm [C]. Byte0 must be > 0 to motor on the bench [C].";
+CM_ SG_ 170 AA_Nibble16_19 "Unpacked 4-bit field (dst d00040d2), not an ALV-typed signal; always 0 in car logs; meaning open [X].";
+CM_ SG_ 170 AA_ModeRequest "0 = Standby/Freewheel, 5 = Active Torque Control; any other value is invalid and forces mode 0 [C].";
+CM_ BO_ 303 "RX, BDC terminal/clamp status, 100 ms, DLC 8, CRC byte 0 Data ID 0x13, alive bits 8-11 [C]. RX timeout ~100-200 ms [I]. ST_CON_VEH = byte 2 low nibble: 1..9 KL15 OFF, 0xA..0xD KL15 ON (0xD also sets crank), 0x0/0xE/0xF invalid [C]. Startup log 0x86 -> 0x8A; charge log stays 0x86. Bits 32-35 (byte 4 low nibble) and bits 40-41 are unpacked but meaning not established [X]; bit 42 is not unpacked [C]. Discrete wake/KL15 input is also required [C].";
+CM_ BO_ 506 "RX, HV contactor status (SME) [I name], ~1000 ms in car logs, DLC 8, no CRC [C]. RX timeout ~1000 ms [I]. Bits 12-13 (byte 1 bits 4-5) HV contactor state: 0 open, 1 precharge, 2 closed = HV ready, REQUIRED for REME enable; 3 invalid [C]. Car logs byte 1 0x45 -> 0x55 -> 0x65. Bits 8-9 also unpacked, meaning not established [X].";
+CM_ BO_ 256 "RX, 10 ms, DLC 8, CRC byte 0 Data ID 0x53, alive bits 8-11 [C]. Bits 40-51 and 52-63 unpacked as 12-bit [C layout]; meaning not established [X]. Not required for bench enable as far as traced [I].";
+CM_ BO_ 274 "RX, 10 ms, DLC 8, no CRC [C]. Bits 0-15 and 16-31 unpacked as 16-bit [C layout]; meaning not established [X].";
+CM_ BO_ 417 "RX, 20 ms, DLC 5 (min DLC 5), CRC byte 0 Data ID 0x0C over 5 bytes, alive bits 8-11 (steps +2 per frame in logs) [C]. RX timeout ~40 ms [I]. Bits 16-31 and 32-35 unpacked; meaning not established [X]. Bits 12-15 not unpacked [C].";
+CM_ BO_ 464 "RX, ~1000 ms in car logs, DLC 8, CRC byte 0 Data ID 0x07, alive bits 8-11 [C]. Bits 18-19 and 20-21 unpacked 2-bit; meaning not established [X].";
+CM_ BO_ 739 "RX, CRC byte 0 Data ID 0x7E, alive bits 8-11, bits 12-13 and 14-15 unpacked 2-bit [C layout]; meaning not established [X]. Not present in either car log.";
+CM_ BO_ 168 "TX, REME status, 10 ms, DLC 8, no CRC/alive [C]. Bits 0-11 hardcoded 0x2D1 (721) [C]. Bits 12-23 hardcoded 0xFFF [C]. Bits 24-39 speed raw-24000 rpm [C]. Bits 40-51 HV DC electrical power (raw-1000)*0.1 kW [C]. Bits 52-55 hardcoded 0xD in this calibration - NOT the live operating state (use 0x29D bits 8-11) [C]. Bits 56-63 HV DC voltage 2 V/LSB, 0xFD init sentinel [C].";
+CM_ BO_ 205 "TX, 10 ms, DLC 8, no CRC/alive [C]. Bits 16-27 actual/estimated motor torque (raw-2000)*0.2 Nm [C]. All other bytes constant 0xFF [C].";
+CM_ BO_ 667 "TX, 100 ms, DLC 8, no CRC/alive [C]. Bits 0-15 fault/inhibit bitfield 1, bits 16-27 12-bit derating/status bitfield (also UDS 0xDDFC), bits 48-63 fault/warning bitfield 2 [C]; individual bit meanings not yet mapped [X]. Bits 28-39 positive FOC telemetry, raw*0.1, unit/role open [C math, I role]. Bits 40-47 boolean flag hardcoded 0 [C].";
+CM_ BO_ 668 "TX, 100 ms, DLC 8 [C]. Bits 0-11 HV DC-link voltage 1 V/LSB [C]. Bits 12-23 positive capability limit and bits 24-35 thermal/secondary limit, raw values, units open [C math, I role]. Bits 36-63 padding 0xF [C].";
+CM_ BO_ 669 "TX, 100 ms, DLC 8, alive bits 52-55, CRC byte 7 Data ID 0x8F [C]. Byte 0 stator/machine temperature raw-48 degC [C]. Bits 8-11 LIVE operating state [C]. Bits 12-23 HV DC-link current (raw-2048)*0.2 A [C]. Byte 3 IGBT Tj1 raw-48 degC [C]. Bits 32-43 FOC torque/ramp reference (raw-2000)*0.2 Nm [C]. Bits 44-45 diag/limiter flag [C]. Bits 46-47 constant [C]. Bits 48-51 status nibble 0 OK, 1 fault, 2 alt [C].";
+CM_ BO_ 964 "TX, EVENT-DRIVEN diagnostic/fault-snapshot multiplexer (not cyclic; sent via trigger-transmit), 4-bit index/alive + ten 6-bit fields; field meanings not decoded [C layout, I diag]. Seen only in startup log (108 frames).";
+CM_ BO_ 1290 "TX, REME network management, ~640 ms, payload 00 00 00 00 00 00 00 0A [C].";
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 170 10;
+BA_ "GenMsgCycleTime" BO_ 303 100;
+BA_ "GenMsgCycleTime" BO_ 506 1000;
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 274 10;
+BA_ "GenMsgCycleTime" BO_ 417 20;
+BA_ "GenMsgCycleTime" BO_ 464 1000;
+BA_ "GenMsgCycleTime" BO_ 168 10;
+BA_ "GenMsgCycleTime" BO_ 205 10;
+BA_ "GenMsgCycleTime" BO_ 667 100;
+BA_ "GenMsgCycleTime" BO_ 668 100;
+BA_ "GenMsgCycleTime" BO_ 669 100;
+BA_ "GenMsgCycleTime" BO_ 1290 640;
+
+VAL_ 170 AA_ModeRequest 0 "Standby_Freewheel" 5 "Active_Torque_Control" ;
+VAL_ 303 ST_CON_VEH 0 "Invalid" 1 "KL15_OFF_Standby_1" 2 "KL15_OFF_2" 3 "KL15_OFF_3" 4 "KL15_OFF_4" 5 "KL15_OFF_5" 6 "KL15_OFF_6" 7 "KL15_OFF_7" 8 "KL15_OFF_8" 9 "KL15_OFF_KLR_Radio" 10 "KL15_ON" 11 "KL15_ON_B" 12 "KL15_ON_C" 13 "KL15_ON_Crank" 14 "Invalid_E" 15 "Invalid_F" ;
+VAL_ 506 HV_ContactorState 0 "Open" 1 "Precharge" 2 "Closed_HV_Ready" 3 "Invalid" ;
+VAL_ 669 D29D_OperatingState 0 "Ready_Freewheel_or_HardShutdown" 5 "Active_Torque_Control" 10 "Active_Short_Circuit" 12 "Active_Discharge" 13 "Off_Init_SelfTest_FaultLockout" 15 "Invalid_or_DisabledTestState" ;
+VAL_ 669 D29D_StatusNibble 0 "OK" 1 "Fault" 2 "Alt" ;
+VAL_ 168 A8_StateConst_D 13 "Hardcoded_D" ;

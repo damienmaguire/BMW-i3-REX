@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REME / RDME Bench Dash</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ======================= TOP STATUS BAR ======================= -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-title">REME<span class="slash">/</span>RDME</div>
+    <div class="brand-sub">BMW i3 REx bench dash</div>
+  </div>
+
+  <div class="pill big" id="modePill">LISTEN-ONLY</div>
+
+  <div class="seg" id="targetSeg" title="Which unit(s) the dashboard shows and drives">
+    <button data-target="reme">REME</button>
+    <button data-target="rdme">RDME</button>
+    <button data-target="both">BOTH</button>
+  </div>
+
+  <div class="chip" id="busChip" title="CAN channel">bus --</div>
+  <div class="pill hv" id="hvPill">HV --</div>
+  <div class="chip muted" id="kl30Chip" title="Bench supply window">KL30B 12.0-14.4 V</div>
+
+  <div class="spacer"></div>
+
+  <button class="btn" id="recBtn">&#9679; Record</button>
+  <button class="btn" id="exportBtn" title="Download recorded frames (or the last 20 000 frames) as CSV">Export CSV</button>
+  <button class="estop" id="estopBtn" title="Safe zero: REME limits/torque/speed/mode to 0, RDME Controlled Stop then Off">
+    E-STOP<br><small>SAFE ZERO</small>
+  </button>
+</header>
+
+<div class="banner" id="banner" hidden></div>
+
+<main>
+  <!-- ======================= REME PANEL ======================= -->
+  <section class="card panel" id="remePanel">
+    <div class="card-head">
+      <span class="card-title">REME &middot; RANGE EXTENDER MOTOR ELECTRONICS</span>
+      <span class="state-badge" id="invState">--</span>
+    </div>
+    <div class="gauges" id="remeGauges"></div>
+    <div class="tiles" id="remeTiles"></div>
+    <div class="badges" id="remeBadges"></div>
+  </section>
+
+  <!-- ======================= RDME PANEL ======================= -->
+  <section class="card panel" id="rdmePanel">
+    <div class="card-head">
+      <span class="card-title">RDME &middot; RANGE EXTENDER DME (ENGINE)</span>
+      <span class="state-badge" id="engState">--</span>
+    </div>
+    <div class="gauges three" id="rdmeGauges"></div>
+    <div class="tiles" id="rdmeTiles"></div>
+    <div class="badges" id="rdmeBadges"></div>
+  </section>
+
+  <!-- ======================= LIVE GRAPH ======================= -->
+  <section class="card graph-card">
+    <div class="card-head">
+      <span class="card-title">LIVE GRAPH</span>
+      <div class="graph-tools">
+        <span id="legend" class="legend"></span>
+        <label>Window
+          <select id="winSel">
+            <option value="15">15 s</option>
+            <option value="30" selected>30 s</option>
+            <option value="60">60 s</option>
+            <option value="120">120 s</option>
+          </select>
+        </label>
+        <button class="btn small" id="pauseBtn">Pause</button>
+      </div>
+    </div>
+    <div class="trace-picker" id="tracePicker"></div>
+    <canvas id="graph"></canvas>
+  </section>
+
+  <!-- ======================= CONTROLS ======================= -->
+  <section class="card controls">
+    <div class="card-head">
+      <span class="card-title">BENCH CONTROLS</span>
+      <span class="muted small-text" id="ctrlHint"></span>
+    </div>
+
+    <div class="ctl-row arm-row">
+      <button class="btn arm" id="armBtn">ARM TX</button>
+      <span class="pill" id="armState">LISTEN-ONLY</span>
+      <label class="switch"><input type="checkbox" id="minimalChk"> Minimal frame set</label>
+      <div class="frame-toggles" id="frameToggles"></div>
+    </div>
+
+    <div class="ctl-grid">
+      <!-- REME controls -->
+      <div class="ctl-block" id="remeCtl">
+        <div class="ctl-title">REME <span class="muted">(0x0AA / 0x12F)</span></div>
+        <div class="ctl-row">
+          <span class="lbl">KL15 (0x12F)</span>
+          <div class="seg small" id="kl15Seg"><button data-kl15="1">ON 0x8A</button><button data-kl15="0">OFF 0x86</button></div>
+        </div>
+        <div class="ctl-row">
+          <span class="lbl">Inverter mode</span>
+          <div class="seg small" id="modeSeg"><button data-mode="0">0 Standby</button><button data-mode="5">5 Active Torque</button></div>
+          <label class="switch unlock"><input type="checkbox" id="modeUnlock"> unlock mode 5</label>
+        </div>
+        <div class="slider-row" data-cmd="poslim">
+          <span class="lbl">Pos. torque limit (poslim)</span>
+          <input type="range" min="0" max="10" step="0.5" value="0"><input type="number" step="0.5" value="0"><span class="unit">Nm</span>
+          <button class="btn small set">Set</button><span class="cur" id="curPoslim">now 0.0</span>
+        </div>
+        <div class="slider-row" data-cmd="neglim">
+          <span class="lbl">Neg. torque limit (neglim)</span>
+          <input type="range" min="-10" max="0" step="0.5" value="0"><input type="number" step="0.5" value="0"><span class="unit">Nm</span>
+          <button class="btn small set">Set</button><span class="cur" id="curNeglim">now 0.0</span>
+        </div>
+        <div class="slider-row" data-cmd="speed">
+          <span class="lbl">Speed setpoint</span>
+          <input type="range" min="-500" max="500" step="10" value="0"><input type="number" step="10" value="0"><span class="unit">rpm</span>
+          <button class="btn small set">Set</button><span class="cur" id="curSpeed">now 0</span>
+        </div>
+        <div class="slider-row" data-cmd="torque">
+          <span class="lbl">Torque request</span>
+          <input type="range" min="-10" max="10" step="0.2" value="0"><input type="number" step="0.2" value="0"><span class="unit">Nm</span>
+          <button class="btn small set">Set</button><span class="cur" id="curTorque">now 0.0</span>
+        </div>
+        <div class="warn-badge" id="speedWarn" hidden></div>
+      </div>
+
+      <!-- RDME controls -->
+      <div class="ctl-block" id="rdmeCtl">
+        <div class="ctl-title">RDME <span class="muted">(0x2E3 / 0x0AA byte 3 / 0x19B)</span></div>
+        <div class="ctl-row">
+          <span class="lbl">Engine mode</span>
+          <div class="mode-buttons" id="engModeBtns">
+            <button data-eng="0">0 Off</button>
+            <button data-eng="1">1 Standby</button>
+            <button data-eng="2" class="hot">2 Start/Crank</button>
+            <button data-eng="3" class="hot">3 Run</button>
+            <button data-eng="4">4 Controlled Stop</button>
+            <button data-eng="5" class="hot">5 E-Stop</button>
+          </div>
+        </div>
+        <div class="ctl-row">
+          <label class="switch unlock"><input type="checkbox" id="engUnlock"> unlock engine Start/Run (2/3)</label>
+          <span class="cur" id="curEngMode"></span>
+        </div>
+        <div class="slider-row" data-cmd="engspeed">
+          <span class="lbl">Engine speed setpoint</span>
+          <input type="range" min="0" max="2500" step="40" value="0"><input type="number" step="40" value="0"><span class="unit">rpm</span>
+          <button class="btn small set">Set</button><span class="cur" id="curEngSpeed">now 0</span>
+        </div>
+        <div class="slider-row" data-cmd="engtorque">
+          <span class="lbl">Engine torque demand (0x0AA B3)</span>
+          <input type="range" min="0" max="20" step="1" value="0"><input type="number" step="1" value="0"><span class="unit">Nm</span>
+          <button class="btn small set">Set</button><span class="cur" id="curEngTorque">now 0</span>
+        </div>
+        <div class="ctl-row">
+          <span class="lbl">ACSM crash (0x19B)</span>
+          <div class="seg small" id="crashSeg"><button data-crash="ok">OK 0x5</button><button data-crash="cut" class="hot">Fuel Cut 0xA</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="events" id="events"></div>
+  </section>
+
+  <!-- ======================= FRAME INSPECTOR ======================= -->
+  <section class="card inspector">
+    <details id="inspector" open>
+      <summary><span class="card-title">CAN FRAME INSPECTOR</span> <span class="muted small-text" id="frameCount"></span></summary>
+      <div class="table-wrap">
+        <table id="frameTable">
+          <thead><tr><th>ID</th><th>Dir</th><th>Hz</th><th>Count</th><th>Age s</th><th>DLC</th><th>Data</th><th>CRC</th><th>Alive err</th><th>Name</th><th>Decoded</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+<footer class="foot">Values decoded by reme_bench.py &middot; HV is dangerous &middot; sequence not yet validated on a real REME/RDME</footer>
+<script src="app.js"></script>
+</body>
+</html>
