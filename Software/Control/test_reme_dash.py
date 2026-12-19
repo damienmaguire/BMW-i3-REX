@@ -1,7 +1,11 @@
 """Tests for reme_dash.py (browser dashboard for the REME / RDME bench).
 
-Run from the reme-bench-tool folder:
+Run from this folder:
     python3 -m pytest -q
+
+Replay tests skip when no car logs are present. Optional environment variables:
+    REME_LOG_DIR   folder with ptcan2_startup.csv
+    RDME_LOG_DIR   folder with ptcan_startup.csv
 """
 import json
 import os
@@ -14,18 +18,30 @@ import urllib.request
 import pytest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 
 import reme_bench as rb  # noqa: E402
 import reme_dash as rd  # noqa: E402
 
-REPLAY_CANDIDATES = [
-    "/workspace/ian_reme/logs/ptcan2_startup.csv",
-    os.path.expanduser("~/Drive2/Dropbox/damo/BMWi3/REME/logs/ptcan2_startup.csv"),
-]
-RDME_REPLAY_CANDIDATES = [
-    "/workspace/ian_i3_edme/logs/ptcan_startup.csv",
-]
+
+def _replay_candidates(filename, env_name):
+    paths = []
+    env = os.environ.get(env_name)
+    if env:
+        if os.path.isfile(env):
+            paths.append(env)
+        else:
+            paths.append(os.path.join(env, filename))
+    paths.extend([
+        os.path.join(HERE, "logs", filename),
+        os.path.join(REPO_ROOT, "logs", filename),
+    ])
+    return paths
+
+
+REPLAY_CANDIDATES = _replay_candidates("ptcan2_startup.csv", "REME_LOG_DIR")
+RDME_REPLAY_CANDIDATES = _replay_candidates("ptcan_startup.csv", "RDME_LOG_DIR")
 
 
 def make_dash(**kw):

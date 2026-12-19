@@ -1,6 +1,6 @@
 # BMW i3 (I01) REx REME — Pass 2: limits, temperature sensors, resolver/interlocks, RX requirements
 
-Sources: PST application + DST calibration (0x801C0000–0x801FFFFF), Ghidra project /workspace/ian_reme/gh,
+Sources: PST application + DST calibration (0x801C0000–0x801FFFFF), Ghidra disassembly,
 PT-CAN2 logs (ptcan2_startup.csv, ptcan2_startcharge.csv), I01 HV training doc (i01_hv.txt, REME chapter),
 and a community pinout thread (openinverter forum t=736) — see caveat in §3.
 Labels: **[C]** confirmed from code/cal/log, **[I]** inferred, **[H]** hypothesis, **[X]** from docs/external.

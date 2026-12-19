@@ -1,6 +1,6 @@
 # BMW i3 (I01) Range Extender DME (RDME-01) — Limits, Interlocks & Bench Sensors
 
-**Sources:** Application `swfl_00001606.249_040_001` (`0x60000–0x1FFFDF`, `r13 = 0x40009100`) + ECE calibration `swfl_00001623.249_040_002` (`0x40000–0x5535B`, `r2 = 0x80008248` -> cal offset `0x8248`), cross-checked against live i3 CAN logs in `/workspace/ian_i3_edme/logs/`.
+**Sources:** Application `swfl_00001606.249_040_001` (`0x60000–0x1FFFDF`, `r13 = 0x40009100`) + ECE calibration `swfl_00001623.249_040_002` (`0x40000–0x5535B`, `r2 = 0x80008248` -> cal offset `0x8248`), cross-checked against live i3 CAN logs (`ptcan_startup.csv`, `ptcan2_startup.csv`, `ptcan_startcharge.csv`).
 
 **Evidence Labels:** `[C]` confirmed from code/cal/log; `[I]` inferred; `[H]` hypothesis; `[X]` external/open.
 
@@ -84,7 +84,7 @@ Tracing the complete software enable chain from CAN/GPIO inputs to the 2-cylinde
 
 ## 4. Cross-Validation Against Live BMW i3 Logs `[C]`
 
-All decoded frames and `bmw_i3_rdme.dbc` were validated with `cantools` (strict mode) against `/workspace/ian_i3_edme/logs/ptcan_startup.csv` and `ptcan2_startup.csv`:
+All decoded frames and `bmw_i3_rdme.dbc` were validated with `cantools` (strict mode) against `ptcan_startup.csv` and `ptcan2_startup.csv`:
 - **CRC-8:** 37,942 / 37,942 frames passed (0 failures) across `0x0D9`, `0x100`, `0x12F`, `0x19B`, `0x1A1`, `0x3EC`, `0x3F9`.
 - **Physical sanity:** `0x0A9` decoded `EngineState = Off_Standby`, `EngineSpeed = 0.0 rpm`, `ActualTorque = 0.0 Nm`; `0x100` decoded `0 rpm`; `0x2CA` decoded `+7.0 °C`; `0x2C0` decoded `CoolantTemp = +6 °C`, `SpeedLimit = 8160 rpm`; `0x19B` decoded `No_Crash_Normal`; `0x330` decoded `110,217 km`.
 

@@ -1,0 +1,7 @@
+# Runtime: CAN access for reme_bench.py and reme_dash.py.
+# The dashboard uses the Python standard library http.server; no extra web
+# framework is required.
+python-can
+
+# Tests
+pytest

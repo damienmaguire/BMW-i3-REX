@@ -1,6 +1,6 @@
 # BMW i3 (I01) Range Extender DME (RDME-01) — Bench CAN Specification
 
-**Sources:** Continental `RDME-01-RDME` (diagnostic address `0x09`) application `swfl_00001606.249_040_001` (PowerPC VLE big-endian, MPC5xxx, loaded at `0x60000–0x1FFFDF`, Ghidra `/workspace/ian_i3_rdme/gh/`) + ECE calibration `swfl_00001623.249_040_002` (loaded at `0x40000–0x5535B`, accessed via `r2 = 0x80008248` -> cal offset `0x8248`), cross-validated against real BMW i3 CAN logs `/workspace/ian_i3_edme/logs/ptcan_startup.csv`, `ptcan2_startup.csv`, and `ptcan_startcharge.csv`.
+**Sources:** Continental `RDME-01-RDME` (diagnostic address `0x09`) application `swfl_00001606.249_040_001` (PowerPC VLE big-endian, MPC5xxx, loaded at `0x60000–0x1FFFDF`, Ghidra disassembly) + ECE calibration `swfl_00001623.249_040_002` (loaded at `0x40000–0x5535B`, accessed via `r2 = 0x80008248` -> cal offset `0x8248`), cross-validated against real BMW i3 CAN logs `ptcan_startup.csv`, `ptcan2_startup.csv`, and `ptcan_startcharge.csv`.
 
 **Evidence Labels:** `[C]` confirmed from firmware code/tables and/or live log; `[I]` inferred; `[H]` hypothesis; `[X]` external/open.  
 **Scope:** Functional bench control, CAN telemetry, and read-only diagnostics on owned hardware. Strictly no immobiliser, EWS/ISN, seed-key (`0x27`), or bypass analysis.
@@ -9,7 +9,7 @@
 
 ## 1. Safety Gate & Immobiliser Verdict
 
-- **No immobiliser / EWS / ISN / challenge-response channel exists on CAN** `[C]` (confirmed in `FINDINGS_immo_check.md`).
+- **No immobiliser / EWS / ISN / challenge-response channel exists on CAN** `[C]`.
 - **No hidden non-CAN authentication lock exists on the engine-start, fuel, or ignition enable path** `[C]`. Tracing the full chain from KL15 (`0xb8ef8` -> `r13[0x875]` -> `0xb98a0` -> `r13[0x8a6]`) through the operating mode state machine (`0xb8cb8` -> `r13[-0x1296]` / `r13[0x9c4]`) down to the 2-cylinder fuel-cut bitmask (`0x9e388` -> `r13[-0x14cf]`) and hardware actuator enable (`0x122f54` -> `0x847f8`) shows only standard KL15, operating mode (`0x2E3`), crash (`0x19B`), and AUTOSAR FiM fault-permission checks.
 
 ---

@@ -1,6 +1,6 @@
 # BMW i3 (I01) Range Extender DME (RDME-01) — Pass 2 Deep Audit
 
-**Scope:** Exhaustive bench-readiness audit of `swfl_00001606.249_040_001` and ECE calibration `swfl_00001623.249_040_002` before handing the verified CAN spec and DBC to Sam for `/workspace/reme-bench-tool/`. Owned hardware only; strictly no `0x27`/crypto/unlock analysis.  
+**Scope:** Exhaustive bench-readiness audit of `swfl_00001606.249_040_001` and ECE calibration `swfl_00001623.249_040_002` for the bench tool in `../Control/`. Owned hardware only; strictly no `0x27`/crypto/unlock analysis.  
 **Labels:** `[C]` confirmed in code/cal/log; `[I]` inferred; `[H]` hypothesis; `[X]` external/open.
 
 ---
